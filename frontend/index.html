@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prompt2Web – AI Website Code Generator</title>
+<link rel="stylesheet" href="css/style.css">
+<!-- JSZip: used to build the ZIP download in the browser -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+</head>
+<body>
+<header class="nav"><div class="logo">Prompt<span>2</span>Web</div><small>B.Tech AI &amp; ML Project</small></header>
+
+<section class="hero">
+  <span class="badge">Powered by Google Gemini</span>
+  <h1>Describe a website.<br><span class="grad">Get the code.</span></h1>
+  <p class="sub">Turn plain English into responsive HTML, CSS and JavaScript. Preview it live, edit it, refine it with AI, and download it.</p>
+  <div class="card">
+    <textarea id="prompt" rows="4" maxlength="1500" placeholder="e.g. Create a modern food delivery website with an orange theme, navigation bar, restaurant cards, search functionality, login page and responsive design."></textarea>
+    <div class="foot"><span><span id="cc">0</span> / 1500</span><button id="gen" class="btn pri">✨ Generate Website</button></div>
+  </div>
+  <div class="ex"><span>Try an example:</span>
+    <button class="chip" data-p="Create a modern food delivery website with an orange theme, navigation bar, restaurant cards, search functionality, login page and responsive design.">Food delivery</button>
+    <button class="chip" data-p="Build a personal portfolio website with a dark theme, hero section, project cards, skills section and a contact form.">Portfolio</button>
+    <button class="chip" data-p="Create a fitness gym landing page with pricing plans, trainer profiles, testimonials and a mobile-friendly menu.">Gym landing page</button>
+    <button class="chip" data-p="Make a to-do list app with add, delete, mark-complete and filter features, using a clean blue theme.">To-do app</button>
+  </div>
+</section>
+
+<section class="ws hidden" id="ws">
+  <div class="bar"><h2>Workspace</h2>
+    <div><button id="dlFile" class="btn sec sm">⬇ Current file</button><button id="dlZip" class="btn sec sm">⬇ Download ZIP</button></div></div>
+  <div class="panels">
+    <div class="panel">
+      <div class="ph"><div class="tabs"><button class="tab on" data-l="html">HTML</button><button class="tab" data-l="css">CSS</button><button class="tab" data-l="js">JS</button></div><button id="run" class="btn pri sm">▶ Run</button></div>
+      <textarea id="ed" spellcheck="false" aria-label="Code editor"></textarea>
+    </div>
+    <div class="panel">
+      <div class="ph"><b>Live Preview</b><div class="dev"><button class="d on" data-w="100%">Desktop</button><button class="d" data-w="768px">Tablet</button><button class="d" data-w="375px">Mobile</button></div></div>
+      <div class="stage"><iframe id="frame" title="Website preview" sandbox="allow-scripts"></iframe></div>
+    </div>
+  </div>
+  <div class="two">
+    <div class="box"><label for="ri">Refine with AI</label>
+      <div class="row"><input id="ri" maxlength="800" placeholder="e.g. Make the header sticky and change the theme to green"><button id="ref" class="btn pri">Apply</button></div></div>
+    <div class="box"><label for="fi">Fix an error</label>
+      <div class="row"><input id="fi" maxlength="2000" placeholder="Paste a console error or describe the bug"><button id="fix" class="btn sec">Fix it</button></div></div>
+  </div>
+  <div id="note" class="note hidden"></div>
+</section>
+
+<footer>Prompt2Web · generated code runs in a sandboxed iframe</footer>
+<div id="loader" class="loader hidden"><div class="spin"></div><p id="lt">Generating…</p></div>
+<div id="toast" class="toast hidden" role="status"></div>
+
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

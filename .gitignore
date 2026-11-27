@@ -1,0 +1,7 @@
+.env
+.env.*
+!.eve.example
+venv/
+__pycache__/
+*.pyc
+.DS_Store
