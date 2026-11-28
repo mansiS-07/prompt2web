@@ -46,7 +46,7 @@ Check first that `git status` does **not** list `.env`.
 1. render.com → **New → Web Service** → connect your GitHub repo.
 2. Root Directory: `backend` · Runtime: Python · Build: `pip install -r requirements.txt`
 3. Start command: `uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips="*"`
-4. Environment variables: `GEMINI_API_KEY` (your key), `GEMINI_MODEL=gemini-2.5-flash`, `PYTHON_VERSION=3.11.9`,
+4. Environment variables: `GEMINI_API_KEY` (your key), `GEMINI_MODEL=gemini-3.5-flash-lite`, `PYTHON_VERSION=3.11.9`,
    `ALLOWED_ORIGINS=http://localhost:5500` (you will add the Vercel URL in step 4).
 5. Deploy and copy the URL, e.g. `https://prompt2web-backend.onrender.com`. Open `/health` to confirm.
 
