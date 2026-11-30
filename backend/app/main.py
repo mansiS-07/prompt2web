@@ -1,9 +1,11 @@
 import logging
+from pathlib import Path
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
 from slowapi.errors import RateLimitExceeded
 
 from app import config
@@ -28,13 +30,11 @@ app.add_middleware(
 
 
 def error(status: int, message: str) -> JSONResponse:
-    """Every error has the same shape: {"success": false, "error": "..."}"""
     return JSONResponse(status_code=status, content={"success": False, "error": message})
 
 
 @app.middleware("http")
 async def limit_body_size(request: Request, call_next):
-    """Reject huge requests early (before reading/parsing them)."""
     length = request.headers.get("content-length")
     if length and length.isdigit() and int(length) > config.MAX_BODY_BYTES:
         return error(413, "Request is too large.")
@@ -61,7 +61,7 @@ async def ai_error_handler(request: Request, exc: AIServiceError):
 
 @app.exception_handler(Exception)
 async def unexpected_error_handler(request: Request, exc: Exception):
-    log.exception("Unexpected error")           # details go to the server log only
+    log.exception("Unexpected error")
     return error(500, "Something went wrong on the server.")
 
 
@@ -71,3 +71,10 @@ def health_check():
 
 
 app.include_router(website.router)
+
+# MUST stay last: serves the landing page at "/" without hiding the API routes above.
+FRONTEND_DIR = Path(__file__).resolve().parents[2] / "frontend"
+if FRONTEND_DIR.is_dir():
+    app.mount("/", StaticFiles(directory=str(FRONTEND_DIR), html=True), name="frontend")
+else:
+    log.warning("Frontend folder not found at %s; only the API is served.", FRONTEND_DIR)
